@@ -83,22 +83,21 @@ r {
 4. **Interacting with user data**
     - The User object
         - A user is a dictionary which consists of the following attributes:
-            |Field           | Description                                                                                                                                          |
-            |----------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-            |\_id            | Unique authentication ID                                                                                                                             |
-            |firstName       | User's first name                                                                                                                                    |
-            |lastName        | User's last name                                                                                                                                     |
-            |displayName     | User's preferred name                                                                                                                                |
-            |profileImg      | URL to the user's profile picture                                                                                                                    |
-            |joined          | A date field set to the time when the user first registered with the site.                                                                           |
-            |cart            | An array of course references pointing to courses which the user is considering scheduling. References are formatted TermID-SISID. Ex: 1198-10327    |
-            |favorites       | An array of course references pointing to courses which the user has 'starred', indicating these courses are or were their favorites.                |
-            |enrolled        | An array of references to classes which the user is currently enrolled in. Used to map their schedules onto calendars across the site.               |
-            |school          | The school which the user is enrolled in (SEAS or CLAS as of writing). As of now, this is used purely as a statistical measurement.                  |
-            |major           | The user's major field of study.                                                                                                                     |
-            |double_major    | If applicable, the user's second major field of study.                                                                                               |
-            |minor           | If applicable, the user's minor field of study.                                                                                                      |
-
+            | Field | Description |
+            | --- | --- |
+            | \_id | Unique authentication ID |
+            | firstName | User's first name |
+            | lastName | User's last name |
+            | displayName | User's preferred name |
+            | profileImg | URL to the user's profile picture |
+            | joined | A date field set to the time when the user first registered with the site. |
+            | cart | An array of course references pointing to courses which the user is considering scheduling. References are formatted TermID-SISID. Ex: 1198-10327 |
+            | favorites | An array of course references pointing to courses which the user has 'starred', indicating these courses are or were their favorites. |
+            | enrolled | An array of references to classes which the user is currently enrolled in. Used to map their schedules onto calendars across the site. |
+            | school | The school which the user is enrolled in (SEAS or CLAS as of writing). As of now, this is used purely as a statistical measurement. |
+            | major | The user's major field of study. |
+            | double_major | If applicable, the user's second major field of study. |
+            | minor | If applicable, the user's minor field of study. |
 
     - <h>getOneUser(id, callback)</h>
         - Retrieves a user based on their authentication ID number, provided by the `id` parameter.
