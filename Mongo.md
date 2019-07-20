@@ -1,26 +1,10 @@
 ### Mongo Database Interactions
 - Here we will detail database interactions, how they're handled (with and without errors), and what to expect from returned data objects.
 - To understand the return objects and/or how callback functions are handled, look for the <r>Return</r> block in a specific method.
-- Operations which require access beyond what is granted by the API user are marked as <h>Privileged</h>. These cannot be used by those outside of the project's development.
+- Operations which require access beyond what is granted by the API user are marked as _private_. These cannot be used by those outside of the project's development.
+
 ___
-<style>
-h {
-    background-color: yellow;
-    color: black;
-    padding: 2px;
-    margin: 2px;
-    font-family: monospace;
-    font-size: 19px;
-}
-r {
-    background-color: red;
-    color: white;
-    padding 2px;
-    margin 2px;
-    font-family: monospace;
-    font-size: 19px;
-}
-</style>
+
 1. **Interacting with course data**
     - The Course object
         - A course is a dictionary comprised of these attributes:
@@ -52,11 +36,15 @@ r {
             | \_id | The numerical ID of the term. Use this as input to the `searchTerm` method. |
             | name | The English name of the term. Ex: _Fall 2019 Semester_ |
 
-    - `searchTerm(id, specifiers, callback)`
+    - ```javascript
+            searchTerm(id, specifiers, callback)
+        ```
         - Searches the term with id number `id`, filtering according to the provided `specifiers` dictionary. MongoDB has documentation which describes how these dictionaries are to be used. They are known as [queries](https://docs.mongodb.com/manual/tutorial/query-documents/). For reference, the `specifiers` dictionary is passed directly into Mongo's `find()` method.
-        - <r>Return:</r>
+        - **Return:**
             - `callback` is executed with any error or response code as the first parameter, and the search results (if any) as the second parameter. Search results are always delivered in the format of an array of course objects, even if the results are 0 or 1 objects.
-    - `getTerms(callback)`
+    - ```javascript
+            getTerms(callback)
+        ```
         - Retrieves the list of all valid terms in our database, formatted as term objects.
 2. **Interacting with program data**
     - The Program object
@@ -71,7 +59,9 @@ r {
             | desc | A description of the program. If a description was not available, this field is set as _"Not Provided"_. |
             | link | A URL which leads to the program's description page on the University Registrar's website. |
 
-    - `getPrograms(typelist, callback)`
+    - ```javascript
+            getPrograms(typelist, callback)
+        ```
         - Accepts `typelist` as an array of strings, which dictate what types of programs you'd like to retrieve. For example, retrieving all majors and minors could be achieved by passing in `['major', 'minor']`.
         - <r>Return:</r>
             - `callback` is executed with either an error status or a dictionary as the only parameter. Returned dictionaries will be formatted as follows: for each value you gave in the `typelist` array, a key will map that string to an array of Program objects of that type. Here's a code snippet to explain how this works:
@@ -110,29 +100,29 @@ r {
             | minor | If applicable, the user's minor field of study. |
 
     - ```javascript
-            getOneUser(id, callback)
+            private getOneUser(id, callback)
         ```
         - Retrieves a user based on their authentication ID number, provided by the `id` parameter.
     - ```javascript
-            createUser(profile, callback)
+            private createUser(profile, callback)
         ```
         - Creates a new User object in the database, extracting as much information as possible from the given authentication profile object (usually name, ID, and profile photo).
         - **Return:**
             - `callback` is executed with the new User object as the only parameter.
     - ```javascript
-            getUsers(callback)
+            private getUsers(callback)
         ```
         - Retrieves all users in our Mongo database.
         - **Return:**
             - An array of user objects is passed as the second parameter to the callback function. The first parameter is an error, if one was encountered (or null).
     - ```javascript
-            getOrCreateUser(profile, callback)
+            private getOrCreateUser(profile, callback)
         ```
         - Given an authentication profile, this method checks to see if a user exists. If it does, that User is returned; otherwise, a new User is created and that one is returned.
         - **Return:**
             - `callback` is executed with the retrieved or created User as the only parameter.
     - ```javascript
-            updateUser(id, specifiers, callback)
+            private updateUser(id, specifiers, callback)
         ```
         - Using the provided `id`, a User is retrieved from the database and is updated according to the provided `specifiers` dictionary.
         - This dictionary is in the format of mapping User field names to their new values. For example, `{'displayName': 'Bill'}`.
