@@ -109,22 +109,22 @@ r {
             | double_major | If applicable, the user's second major field of study. |
             | minor | If applicable, the user's minor field of study. |
 
-    - <h>getOneUser(id, callback)</h>
+    - ```javascript getOneUser(id, callback)```
         - Retrieves a user based on their authentication ID number, provided by the `id` parameter.
-    - <h>createUser(profile, callback)</h>
+    - ```javascript createUser(profile, callback)```
         - Creates a new User object in the database, extracting as much information as possible from the given authentication profile object (usually name, ID, and profile photo).
-        - <r>Return:</r>
+        - **Return:**
             - `callback` is executed with the new User object as the only parameter.
-    - <h>getUsers(callback)</h>
+    - ```javascript getUsers(callback)```
         - Retrieves all users in our Mongo database.
-        - <r>Return:</r>
+        - **Return:**
             - An array of user objects is passed as the second parameter to the callback function. The first parameter is an error, if one was encountered (or null).
-    - <h>getOrCreateUser(profile, callback)</h>
+    - ```javascript getOrCreateUser(profile, callback)```
         - Given an authentication profile, this method checks to see if a user exists. If it does, that User is returned; otherwise, a new User is created and that one is returned.
-        - <r>Return:</r>
+        - **Return:**
             - `callback` is executed with the retrieved or created User as the only parameter.
-    - <h>updateUser(id, specifiers, callback)</h>
+    - ```javascript updateUser(id, specifiers, callback)```
         - Using the provided `id`, a User is retrieved from the database and is updated according to the provided `specifiers` dictionary.
-        - This dictionary is in the format of mapping User field names to their new values. For example, {'displayName': 'Bill'}.
-        - <r>Return:</r>
+        - This dictionary is in the format of mapping User field names to their new values. For example, `{'displayName': 'Bill'}`.
+        - **Return:**
             - `callback` is executed with a status message indicating the operation was successful.
