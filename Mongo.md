@@ -55,14 +55,14 @@ r {
 2. **Interacting with program data**
     - The Program object
         - A program, also known as a Major and/or Minor (some programs can be studied as both a major or a minor), is a dictionary made up from the following fields:
-            |Field       | Description                                                                                              |
-            |------------|----------------------------------------------------------------------------------------------------------|
-            |\_id        | A unique identifier for the program.                                                                     |
-            |name        | The English name of the program. Ex: _Anthropology_.                                                     |
-            |school      | The school which the program is based in. Ex: _CLAS_.                                                    |
-            |type        | What type of program it is. Ex: _Major_, _Minor_. Note that most majors can also be minors.              |
-            |desc        | A description of the program. If a description was not available, this field is set as _"Not Provided"_. |
-            |link        | A URL which leads to the program's description page on the University Registrar's website.               |
+            | Field      | Description                                                                                              |
+            | ---------- | -------------------------------------------------------------------------------------------------------- |
+            | \_id       | A unique identifier for the program.                                                                     |
+            | name       | The English name of the program. Ex: _Anthropology_.                                                     |
+            | school     | The school which the program is based in. Ex: _CLAS_.                                                    |
+            | type       | What type of program it is. Ex: _Major_, _Minor_. Note that most majors can also be minors.              |
+            | desc       | A description of the program. If a description was not available, this field is set as _"Not Provided"_. |
+            | link       | A URL which leads to the program's description page on the University Registrar's website.               |
     - `getPrograms(typelist, callback)`
         - Accepts `typelist` as an array of strings, which dictate what types of programs you'd like to retrieve. For example, retrieving all majors and minors could be achieved by passing in `['major', 'minor']`.
         - <r>Return:</r>
