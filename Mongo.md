@@ -24,28 +24,34 @@ r {
 1. **Interacting with course data**
     - The Course object
         - A course is a dictionary comprised of these attributes:
-            | Field           | Description |
-            | --------------- | ----------- |
-            | \_id            | Randomly generated unique ID number |
-            | sis_id          | ID of the course used by SIS |
-            | subject         | The department to which the class belongs. Ex: _CS_, _BIOL_, etc. |
-            | catalog_number  | Number of the course. For example, the _2150_ in _CS 2150_ . |
-            | section         | Section of the course. Usually expressed as _001_, _002_, _101_, etc. |
-            | type            | The type of class the course is. _Lecture_, _Discussion_, _Laboratory_, etc. |
-            | credits         | The number credits for which the course can be counted as. |
-            | title           | Course title. |
-            | topic           | Course topic. |
-            | status          | Current enrollment status of the course. Ex: _Open_, _Closed_, etc. |
-            | desc            | Course description. Some courses use a title and topic, but no description -- some are the other way around; some use both. Take note of this. |
-            | enrollment      | A dictionary containing 3 fields relevant to enrollment: `in` (number of people enrolled); `of` (maximum number of enrollments); `waiting` (number of people on the waitlist). |
-            | instructors     | An array which contains all instructors involved in the course. Each different array element indicates an instructor, or set of instructors, who are responsible for the corresponding element in the meetings array. |
-            | meetings        | An array of meeting objects. A meeting object is a dictionary consisting of 6 fields. `days` |
+
+            | Field | Description |
+            | --- | --- |
+            | \_id | Randomly generated unique ID number |
+            | sis_id | ID of the course used by SIS |
+            | subject | The department to which the class belongs. Ex: _CS_, _BIOL_, etc. |
+            | catalog_number | Number of the course. For example, the _2150_ in _CS 2150_. |
+            | section | Section of the course. Usually expressed as _001_, _002_, _101_, etc. |
+            | type | The type of class the course is. _Lecture_, _Discussion_, _Laboratory_, etc. |
+            | credits | The number credits for which the course can be counted as. |
+            | title | Course title. |
+            | topic | Course topic. |
+            | status | Current enrollment status of the course. Ex: _Open_, _Closed_, etc. |
+            | desc | Course description. Some courses use a title and topic, but no description -- some are the other way around; some use both. Take note of this. |
+            | enrolled | Number (stored as string) of students currently enrolled in the course. |
+            | enroll_max | Maximum number (stored as string) of students which can enroll in the course. |
+            | waiting | Number (stored as string) of students currently on the course's waitlist. |
+            | instructors | An array which contains all instructors involved in the course. Each different array element indicates an instructor, or set of instructors, who are responsible for the corresponding element in the meetings array. |
+            | meetings | An array of meeting objects. A meeting object is a dictionary consisting of 6 fields. `days` |
+
     - The Term object
         - A term is a dictionary comprised of the following fields:
-            Field       | Description
-            ------------|------------
-            \_id        | The numerical ID of the term. Use this as input to the `searchTerm` method.
-            name        | The English name of the term. Ex: _Fall 2019 Semester_
+
+            | Field | Description |
+            | --- | --- |
+            | \_id | The numerical ID of the term. Use this as input to the `searchTerm` method. |
+            | name | The English name of the term. Ex: _Fall 2019 Semester_ |
+
     - `searchTerm(id, specifiers, callback)`
         - Searches the term with id number `id`, filtering according to the provided `specifiers` dictionary. MongoDB has documentation which describes how these dictionaries are to be used. They are known as [queries](https://docs.mongodb.com/manual/tutorial/query-documents/). For reference, the `specifiers` dictionary is passed directly into Mongo's `find()` method.
         - <r>Return:</r>
@@ -55,14 +61,16 @@ r {
 2. **Interacting with program data**
     - The Program object
         - A program, also known as a Major and/or Minor (some programs can be studied as both a major or a minor), is a dictionary made up from the following fields:
-            | Field      | Description                                                                                              |
-            | ---------- | -------------------------------------------------------------------------------------------------------- |
-            | \_id       | A unique identifier for the program.                                                                     |
-            | name       | The English name of the program. Ex: _Anthropology_.                                                     |
-            | school     | The school which the program is based in. Ex: _CLAS_.                                                    |
-            | type       | What type of program it is. Ex: _Major_, _Minor_. Note that most majors can also be minors.              |
-            | desc       | A description of the program. If a description was not available, this field is set as _"Not Provided"_. |
-            | link       | A URL which leads to the program's description page on the University Registrar's website.               |
+
+            | Field | Description |
+            | --- | --- |
+            | \_id | A unique identifier for the program. |
+            | name | The English name of the program. Ex: _Anthropology_. |
+            | school | The school which the program is based in. Ex: _CLAS_. |
+            | type | What type of program it is. Ex: _Major_, _Minor_. Note that most majors can also be minors. |
+            | desc | A description of the program. If a description was not available, this field is set as _"Not Provided"_. |
+            | link | A URL which leads to the program's description page on the University Registrar's website. |
+
     - `getPrograms(typelist, callback)`
         - Accepts `typelist` as an array of strings, which dictate what types of programs you'd like to retrieve. For example, retrieving all majors and minors could be achieved by passing in `['major', 'minor']`.
         - <r>Return:</r>
@@ -83,6 +91,7 @@ r {
 4. **Interacting with user data**
     - The User object
         - A user is a dictionary which consists of the following attributes:
+
             | Field | Description |
             | --- | --- |
             | \_id | Unique authentication ID |
