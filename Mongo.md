@@ -75,13 +75,14 @@ r {
         - Accepts `typelist` as an array of strings, which dictate what types of programs you'd like to retrieve. For example, retrieving all majors and minors could be achieved by passing in `['major', 'minor']`.
         - <r>Return:</r>
             - `callback` is executed with either an error status or a dictionary as the only parameter. Returned dictionaries will be formatted as follows: for each value you gave in the `typelist` array, a key will map that string to an array of Program objects of that type. Here's a code snippet to explain how this works:
-            - <code>getPrograms(['major', 'minor'], data => {<br>
-                &nbsp;&nbsp;<span style="color:green">// Print majors</span><br>
-                &nbsp;&nbsp;console.log(data['major']);<br>
-                &nbsp;&nbsp;<span style="color:green">// Print minors</span><br>
-                &nbsp;&nbsp;console.log(data['minor']);<br>
+            - ```javascript
+                getPrograms(['major', 'minor'], data => {
+                    // Print majors
+                    console.log(data['major']);
+                    // Print minors
+                    console.log(data['minor']);
                 });
-              </code>
+              ```
     - `getprogramInfo(name, callback)`
         - Retrieves information about a program, given it's name. Ideal to use in a situation where you already have the name of a relevant program, but are looking to field more information about it
         - <r>Return:</r>
