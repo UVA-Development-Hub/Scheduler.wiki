@@ -24,22 +24,22 @@ r {
 1. **Interacting with course data**
     - The Course object
         - A course is a dictionary comprised of these attributes:
-            Field           | Description
-            ----------------|------------
-            \_id            | Randomly generated unique ID number
-            sis_id          | ID of the course used by SIS
-            subject         | The department to which the class belongs. Ex: _CS_, _BIOL_, etc.
-            catalog_number  | Number of the course. For example, the _2150_ in _CS 2150_ .
-            section         | Section of the course. Usually expressed as _001_, _002_, _101_, etc.
-            type            | The type of class the course is. _Lecture_, _Discussion_, _Laboratory_, etc.
-            credits         | The number credits for which the course can be counted as.
-            title           | Course title.
-            topic           | Course topic.
-            status          | Current enrollment status of the course. Ex: _Open_, _Closed_, etc.
-            desc            | Course description. Some courses use a title and topic, but no description -- some are the other way around; some use both. Take note of this.
-            enrollment      | A dictionary containing 3 fields relevant to enrollment: `in` (number of people enrolled); `of` (maximum number of enrollments); `waiting` (number of people on the waitlist).
-            instructors     | An array which contains all instructors involved in the course. Each different array element indicates an instructor, or set of instructors, who are responsible for the corresponding element in the meetings array.
-            meetings        | An array of meeting objects. A meeting object is a dictionary consisting of 6 fields. `days`
+            | Field           | Description |
+            | --------------- | ----------- |
+            | \_id            | Randomly generated unique ID number |
+            | sis_id          | ID of the course used by SIS |
+            | subject         | The department to which the class belongs. Ex: _CS_, _BIOL_, etc. |
+            | catalog_number  | Number of the course. For example, the _2150_ in _CS 2150_ . |
+            | section         | Section of the course. Usually expressed as _001_, _002_, _101_, etc. |
+            | type            | The type of class the course is. _Lecture_, _Discussion_, _Laboratory_, etc. |
+            | credits         | The number credits for which the course can be counted as. |
+            | title           | Course title. |
+            | topic           | Course topic. |
+            | status          | Current enrollment status of the course. Ex: _Open_, _Closed_, etc. |
+            | desc            | Course description. Some courses use a title and topic, but no description -- some are the other way around; some use both. Take note of this. |
+            | enrollment      | A dictionary containing 3 fields relevant to enrollment: `in` (number of people enrolled); `of` (maximum number of enrollments); `waiting` (number of people on the waitlist). |
+            | instructors     | An array which contains all instructors involved in the course. Each different array element indicates an instructor, or set of instructors, who are responsible for the corresponding element in the meetings array. |
+            | meetings        | An array of meeting objects. A meeting object is a dictionary consisting of 6 fields. `days` |
     - The Term object
         - A term is a dictionary comprised of the following fields:
             Field       | Description
