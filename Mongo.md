@@ -3,24 +3,7 @@
 - To understand the return objects and/or how callback functions are handled, look for the <r>Return</r> block in a specific method.
 - Operations which require access beyond what is granted by the API user are marked as <h>Privileged</h>. These cannot be used by those outside of the project's development.
 ___
-<style>
-h {
-    background-color: yellow;
-    color: black;
-    padding: 2px;
-    margin: 2px;
-    font-family: monospace;
-    font-size: 19px;
-}
-r {
-    background-color: red;
-    color: white;
-    padding 2px;
-    margin 2px;
-    font-family: monospace;
-    font-size: 19px;
-}
-</style>
+
 1. **Interacting with course data**
     - The Course object
         - A course is a dictionary comprised of these attributes:
